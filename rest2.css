@@ -1,0 +1,127 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+  
+  body {
+    /* background: linear-gradient(to bottom right, #e0eafc, #cfdef3); */
+    background-image:     linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+    url("./fd81b2b4ff63639a9762763969b8522d.jpg");
+    background-repeat: no-repeat;
+    background-size: cover; 
+    /* height: 100vh; */
+    height:800px;
+    backdrop-filter: blur(.1px);
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .container {
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+      border-radius: 15px;
+      display: flex;
+      gap:30px;
+      height: 500px;
+  }
+  
+  .card {
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    background: linear-gradient(to bottom right, #e0eafc, #96bcf0);
+
+  }
+  .card1 {
+    background: #ffffff;
+    border-radius: 15px;
+    display: none;
+    padding: 20px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    background: linear-gradient(to bottom right, #e0eafc, #cfdef3);
+
+  }
+  
+  .search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+  
+  .search input {
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 16px;
+  }
+  
+  .search button {
+    background-color: #4e89ff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  .search button img {
+    height: 20px;
+    width: 20px;
+  }
+  
+  .error {
+    color: red;
+    font-weight: 500;
+    display: none;
+    margin-bottom: 10px;
+  }
+  
+  .country-box {
+    margin-top: 20px;
+    display: none;
+  
+  }
+  .country-box1 {
+    margin-top: 20px;
+  }
+  
+  .flag-img {
+    width: 100%;
+    height: auto;
+    max-height: 180px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .country-name {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #333;
+  }
+  
+  .details p {
+    font-size: 16px;
+    color: #555;
+    margin: 5px 0;
+  }
+  
+
+
+  @media (max-width:780px) {
+
+.container {
+  top:0px;
+  display :block;
+  gap:30px;
+  }
+}

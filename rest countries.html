@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>REST Countries App</title>
+  <link rel="stylesheet" href="rest.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="search">
+        <input type="text" placeholder="Enter country name" class="search-input" />
+        <!-- match class name exactly -->
+        <button class="searchbtn"><img src="./search.png" alt="Search" /></button>
+      </div>
+
+      <div class="error" style="display:none;">
+        <p>Invalid country name. Please try again.</p>
+      </div>
+
+      <div class="country-box" style="display:none;">
+        <img class="flag-img" src="" alt="Country Flag" />
+        <h2 class="country-name">Country Name</h2>
+      </div>
+    </div>
+
+    <div class="card1" style="display:none;">
+      <div class="country-box1">
+        <h3 style="margin-bottom: 6px; color: #4e89ff;">Country Details</h3>
+        <div class="details">
+          <p class="capital">Capital: </p>
+          <p class="region">Region: </p>
+          <p class="population">Population:</p>
+          <p class="languages">Languages:</p>
+          <p class="currencies">Currencies:</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const apiurl = "https://restcountries.com/v3.1/name/";
+
+    const searchBox   = document.querySelector(".search-input");
+    const searchBtn   = document.querySelector(".searchbtn");   // fixed class name
+
+    const flagImg     = document.querySelector(".flag-img");
+    const countryName = document.querySelector(".country-name");
+    const capital     = document.querySelector(".capital");
+    const region      = document.querySelector(".region");
+    const population  = document.querySelector(".population");
+    const languages   = document.querySelector(".languages");
+    const currencies  = document.querySelector(".currencies");
+
+    const countryBox  = document.querySelector(".country-box");
+    const countryBox1 = document.querySelector(".card1");
+    const errorBox    = document.querySelector(".error");
+
+    async function getCountry(country) {
+      if (!country.trim()) return;
+      try {
+        const response = await fetch(apiurl + country);
+        if (!response.ok) throw new Error("Not found");
+
+        const data = await response.json();
+        const c = data[0];
+
+        flagImg.src = c.flags.png;
+        countryName.textContent = c.name.common;
+        capital.textContent     = "Capital: " + (c.capital?.[0] || "N/A");
+        region.textContent      = "Region: " + c.region;
+        population.textContent  = "Population: " + c.population.toLocaleString();
+
+        // extract languages & currencies dynamically
+        const langList = c.languages ? Object.values(c.languages).join(", ") : "N/A";
+        languages.textContent  = "Languages: " + langList;
+
+        const currList = c.currencies
+          ? Object.values(c.currencies).map(cur => cur.name + " (" + cur.symbol + ")").join(", ")
+          : "N/A";
+        currencies.textContent = "Currencies: " + currList;
+
+        countryBox.style.display  = "block";
+        countryBox1.style.display = "block";
+        errorBox.style.display    = "none";
+      } catch (err) {
+        errorBox.style.display    = "block";
+        countryBox.style.display  = "none";
+        countryBox1.style.display = "none";
+      }
+    }
+
+    searchBtn.addEventListener("click", () => {
+      getCountry(searchBox.value);
+    });
+
+    // optional: allow Enter key
+    searchBox.addEventListener("keypress", e => {
+      if (e.key === "Enter") getCountry(searchBox.value);
+    });
+  </script>
+</body>
+</html>
